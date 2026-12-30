@@ -1,8 +1,10 @@
 package main
 
 import (
+	"bufio"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -24,10 +26,15 @@ func parse(line string) (string, string, error) {
 }
 
 func main() {
-	key, value, err := parse("GET")
-	if err != nil {
-		fmt.Println("failed:", err)
-		return
+	scanner := bufio.NewScanner(os.Stdin)
+	for scanner.Scan() {
+		line := scanner.Text()
+		fmt.Println("you typed:", line)
+		key, value, err := parse(line)
+		if err != nil {
+			fmt.Println("failed:", err)
+			continue
+		}
+		fmt.Println(key, value)
 	}
-	fmt.Println(key, value)
 }
