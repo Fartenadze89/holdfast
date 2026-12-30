@@ -14,11 +14,17 @@ func parse(line string) (string, string, error) {
 		}
 		return command, message, nil
 	}
+	if command == "GET" {
+		if !found {
+			return command, message, nil
+		}
+		return "", "", errors.New("GET takes no message")
+	}
 	return "", "", errors.New("unknown command")
 }
 
 func main() {
-	key, value, err := parse("PUT hello")
+	key, value, err := parse("GET")
 	if err != nil {
 		fmt.Println("failed:", err)
 		return
